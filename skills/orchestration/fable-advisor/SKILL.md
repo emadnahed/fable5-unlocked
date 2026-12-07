@@ -13,24 +13,25 @@ Fable's quality at 40–60% lower token spend on agentic coding tasks.
 
 | Model | Input | Output | Cache read | Notes |
 |---|---|---|---|---|
-| `claude-fable-5-2` | $8/M | $40/M | $0.25/M | Current; coding + reasoning improved |
-| `claude-fable-5-1` | $10/M | $50/M | $0.25/M | Legacy — prefer 5.2 |
-| `claude-opus-5-5` | $4/M | $20/M | — | Beats Fable 5.1 on benchmarks; best all-round |
-| `claude-sonnet-5-5` | ~$3/M | ~$15/M | — | Fast, balanced, best executor |
+| `claude-fable-5-1` | $10/M | $50/M | $0.25/M | Current top Fable; most capable widely released |
+| `claude-fable-5` | $10/M | $50/M | $0.25/M | Predecessor to 5.1; same price |
+| `claude-opus-5-5` | $4/M | $20/M | $0.20/M | Beats Fable on benchmarks per token-dollar; best all-round |
+| `claude-sonnet-5-5` | $2/M | $10/M | $0.20/M | Fast, balanced, best executor |
 | `claude-haiku-5-5` | cheapest | — | — | Cannot serve as advisor |
 
 ## Setup — one-time per session
 
 ```
 /model sonnet          # or haiku for maximum savings
-/advisor fable         # Fable 5.2 becomes the planning advisor
+/advisor fable         # Fable 5.1 becomes the planning advisor
+/status                # verify — confirms advisor is active; if not shown, the command may be unavailable in your build
 ```
 
 Persist across sessions by adding to `~/.claude/settings.json`:
 ```json
 {
   "model": "claude-sonnet-5-5",
-  "advisorModel": "claude-fable-5-2"
+  "advisorModel": "claude-fable-5-1"
 }
 ```
 
@@ -76,12 +77,12 @@ is unverified and likely optimistic. Savings vary with task type:
 
 - **Silent failure**: if the advisor/model pairing is misconfigured (e.g. advisor
   ranks below main model), Claude Code silently drops the advisor call — no error.
-  Verify by checking whether "advisor" appears in session activity.
+  Run `/status` right after `/advisor fable` to confirm it shows as active.
 - **Advisor must outrank main model**: Fable > Opus > Sonnet > Haiku. You cannot
   set Sonnet as advisor for Fable as main.
 - **Billing**: Fable advisor calls bill to usage credits, not subscription message
   limits, on plans where Fable usage already works that way.
-- **Fable 5.1 is legacy**: use `fable` (which resolves to 5.2) not `fable-5-1`.
+- **`fable` resolves to the current Fable** — as of December 2026 that is `claude-fable-5-1`. Avoid hardcoding a minor version unless you need to pin to a specific release.
 
 ## Quick reference
 
@@ -91,6 +92,7 @@ claude --model sonnet --advisor fable
 
 # In an existing session
 /advisor fable
+/status               # confirm advisor is active
 /advisor off          # disable advisor
 /advisor opus         # use Opus instead of Fable as advisor
 
