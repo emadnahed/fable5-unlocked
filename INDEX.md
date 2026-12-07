@@ -172,6 +172,12 @@ Always-on constraint skills (marked ◆) shape output continuously rather than r
 - **Inputs**: — . **Outputs**: ledger files, narrow reads, resumable state.
 - **Depends on**: — . **Related**: subagent-delegation, memory-capture (session boundary), progress-communication.
 
+### fable-advisor
+- **Purpose**: pair Fable 5.2 as a planning-only advisor with Sonnet/Haiku as executor for 40–60% token savings without meaningful quality loss.
+- **Triggers**: `/fable-advisor`, cost reduction requests, agentic tasks where upfront planning prevents compounding mistakes, multi-file refactors, recurring debug loops.
+- **Inputs**: task type + current model setup. **Outputs**: `/advisor` and `/model` commands, settings.json snippet, gotcha checklist.
+- **Depends on**: — . **Related**: subagent-delegation (Fable as orchestrator), context-budgeting (cache savings), parallel-fanout (Fable plans multi-agent topology).
+
 ## deployment/
 
 ### release-readiness
